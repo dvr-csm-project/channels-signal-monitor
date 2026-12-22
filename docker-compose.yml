@@ -1,0 +1,22 @@
+services:
+  channels-signal-monitor:
+    build: .
+    image: channels-signal-monitor:1.2.8
+    pull_policy: never
+    container_name: channels-signal-monitor
+    restart: unless-stopped
+    ports:
+      - '${BIND_IP:?Set BIND_IP to your Docker host LAN address}:5055:5055'
+    environment:
+      DVR_URL: ${DVR_URL:?Set DVR_URL}
+      TUNER_URL: ${TUNER_URL:?Set TUNER_URL}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - monitor-data:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  monitor-data:
